@@ -1,4 +1,4 @@
-# ProCoder — Competitive Programming Platform Backend
+# Codex — Competitive Programming Platform Backend
 
 ![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)
 ![Express](https://img.shields.io/badge/Express.js-Backend-black.svg)
@@ -6,15 +6,15 @@
 ![Redis](https://img.shields.io/badge/Redis-Queue-red.svg)
 ![BullMQ](https://img.shields.io/badge/BullMQ-Workers-orange.svg)
 
-**ProCoder** is a scalable backend system for a competitive programming platform inspired by **LeetCode**, **Codeforces**, and **CodeChef**. It enables users to participate in contests, solve programming problems, and submit code for automated evaluation.
+**Codex** is a scalable backend system for a competitive programming platform inspired by **LeetCode**, **Codeforces**, and **CodeChef**. It enables users to participate in contests, solve programming problems, and submit code for automated evaluation.
 
 The system is designed with a strong focus on **high-throughput submission processing**, ensuring that thousands of concurrent submissions can be handled efficiently without overwhelming the API server.
 
----
+
 
 ## 🚀 Overview
 
-ProCoder provides the core infrastructure required to run an online coding platform:
+Codex provides the core infrastructure required to run an online coding platform:
 
 * 👤 User authentication and management
 * 🧩 Problem creation and management
@@ -45,7 +45,7 @@ This design ensures the main Express server remains responsive under heavy load.
 
 ## ⚙️ Worker Architecture
 
-To support large-scale concurrent submissions, ProCoder uses **Redis + BullMQ** with two specialized workers:
+To support large-scale concurrent submissions, Codex uses **Redis + BullMQ** with two specialized workers:
 
 ### 1️⃣ Submit Worker
 
@@ -103,7 +103,7 @@ This separation allows asynchronous execution and horizontal scalability.
 
 ## 🔄 Submission Processing Pipeline
 
-The most critical component of ProCoder is its submission service, designed to handle burst traffic during contests while keeping the API responsive.
+The most critical component of Codex is its submission service, designed to handle burst traffic during contests while keeping the API responsive.
 
 ### 🧭 High-Level Flow
 
@@ -184,7 +184,7 @@ sequenceDiagram
 
 ## 🎯 Target Audience
 
-ProCoder backend is designed for:
+Codex backend is designed for:
 
 * Competitive programming platforms
 * Coding bootcamps
