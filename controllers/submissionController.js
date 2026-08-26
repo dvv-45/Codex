@@ -3,9 +3,9 @@ const AppError = require('../utils/appError');
 const logger = require('../utils/logger');
 const { submitQueue } = require("./../queues/worker.queue");
 const Problem = require('./../models/Problem')
-const {countFiles} = require('./../utils/utilityFunctions')
+const { countFiles } = require('./../utils/utilityFunctions')
 const path = require('path')
-const {connection} = require("../config/redis")
+const { connection } = require("../config/redis")
 
 // Handle ES/CJS import
 let Submission;
@@ -34,8 +34,8 @@ exports.createSubmission = async (req, res, next) => {
 
     const dummy = {
       "_id": "693f93cb2b6b8dc1acbe4fbe",
-      "name": "Prasann",
-      "email": "prasann@gmail.com",
+      "name": "Vishnu",
+      "email": "vishnu@gmail.com",
       "role": "admin",
       "password": "$2b$12$eFUx0DWZ6eonthP/MZnMG.XE/hsGVyqyOQkqxCFFqafIhWX4CGeQe",
       "passwordChangedAt": {
@@ -51,28 +51,28 @@ exports.createSubmission = async (req, res, next) => {
       judge0Token: judge0Token || null,
       userId: req.user?._id || null,
     });
-    
+
     const problem = await Problem.findById(problemId);
-    const {title , folderName} = problem;
+    const { title, folderName } = problem;
 
     logger.info(
       { userId: req.user?._id, submissionId: submission._id, problemId },
       'createSubmission: created',
     );
 
-    const NumberOfTestCases = await countFiles(path.join(__dirname , ".." , "testCases" , folderName))/  2;
-    const filePath = path.join(__dirname , ".." , "testCases" , folderName);
+    const NumberOfTestCases = await countFiles(path.join(__dirname, "..", "testCases", folderName)) / 2;
+    const filePath = path.join(__dirname, "..", "testCases", folderName);
     await submitQueue.add("submit", {
-      submissionId: submission._id.toString() ,
-      sourceCode ,
-      languageCode ,
-      CurrentTestCase : 0 ,
-      LastTestCase : NumberOfTestCases ,
+      submissionId: submission._id.toString(),
+      sourceCode,
+      languageCode,
+      CurrentTestCase: 0,
+      LastTestCase: NumberOfTestCases,
       filePath
     });
 
     logger.info(
-      {submissionId: submission._id, problemId , NumberOfTestCases },
+      { submissionId: submission._id, problemId, NumberOfTestCases },
       'Added to submit Queue',
     );
 
